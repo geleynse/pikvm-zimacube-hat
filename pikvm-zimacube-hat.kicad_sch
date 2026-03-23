@@ -2855,220 +2855,15 @@
 			(embedded_fonts no)
 		)
 	)
-	(label "GPIO21_PWR_LED"
-		(at 132 90 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
+	(wire
+		(pts
+			(xy 54.61 39.37) (xy 72.39 39.37)
 		)
-		(uuid "010ad088-cc92-449b-bacb-b3578fbc61b4")
-	)
-	(label "USB_DP"
-		(at 182.88 33.02 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(uuid "14bc92a0-7fa8-410d-a9a6-659fe725fac4")
-	)
-	(label "GPIO24_PWR_BTN"
-		(at 63.5 38.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "16f6c8e5-f6f1-4cf4-a653-ea38b120624e")
-	)
-	(label "GPIO25_RST_BTN"
-		(at 66.04 62.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "487930a0-0801-4ebc-b0c5-9d0da783dc32")
-	)
-	(label "ATX_HDD_LED_P"
-		(at 68.58 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "4b08dd56-f2dd-49bc-ba86-49171ace37c8")
-	)
-	(label "ATX_RST_P"
-		(at 139.7 60.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "516a7b73-9c76-4f4f-b67d-f554dcb044b5")
-	)
-	(label "GPIO18_FAN"
-		(at 177.8 110.49 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "54d84e65-e27b-482c-b810-9f32b1167402")
-	)
-	(label "ATX_PWR_LED_P"
-		(at 66.04 86.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "65d0d177-8537-49c7-8847-2b3afdb09516")
-	)
-	(label "ATX_PWR_LED_N"
-		(at 69.85 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "67fcb239-1051-4273-8dff-8389df15399e")
-	)
-	(label "ATX_PWR_BTN_N"
-		(at 145 42.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "9152ff75-5ac3-4028-90c1-0df54d8d0b6e")
-	)
-	(label "GPIO22_HDD_LED"
-		(at 132 115 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "95269c0c-7041-4fac-bdc4-58c6455f4207")
-	)
-	(label "ATX_RST_N"
-		(at 139.7 67.31 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "a87a33d9-4913-4096-b989-bf11fbccae37")
-	)
-	(label "ATX_PWR_BTN_P"
-		(at 134.62 36.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "ad7ff2f9-e98b-439a-ae11-6efce565cd5c")
-	)
-	(label "USB_DM"
-		(at 180.34 36.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "b2f9f864-4811-491f-b3d4-904116b7ab63")
-	)
-	(label "ATX_HDD_LED_N"
-		(at 67.31 118.11 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "b8920f57-46cf-4e72-b19d-51a32f12db4c")
-	)
-	(global_label "+3V3"
-		(shape input)
-		(at 120 84.92 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "17d0dbc3-bdb7-47ad-bf87-6da46c5c830a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120 84.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "+3V3"
-		(shape input)
-		(at 120 109.92 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "35e5a860-d4c0-4f40-ad63-1f6d64f73c11")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 120 109.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "+5V"
-		(shape input)
-		(at 246.38 31.75 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "3f8cd172-60d3-46d0-b9c8-59429befc807")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 246.38 31.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 200.66 49.53 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "ce08d370-7477-4e2b-b284-c429d386ec5d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 200.66 49.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+		(uuid "f24d0574-af49-4f53-9cb1-00b0d6eec53e")
 	)
 	(symbol
 		(lib_id "Conn_01x04")
@@ -5096,7 +4891,7 @@
 	)
 	(symbol
 		(lib_id "R")
-		(at 82 37.46 0)
+		(at 76.2 39.37 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5104,7 +4899,7 @@
 		(dnp no)
 		(uuid "e88718da-5dc0-4a84-a4bc-f40057371372")
 		(property "Reference" "R1"
-			(at 81.788 41.91 0)
+			(at 75.988 43.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5112,7 +4907,7 @@
 			)
 		)
 		(property "Value" "220R"
-			(at 82.042 39.878 0)
+			(at 76.242 41.788 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5120,7 +4915,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 0 0 0)
+			(at -5.8 1.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5129,7 +4924,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82 37.46 0)
+			(at 76.2 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5137,7 +4932,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 82 37.46 0)
+			(at 76.2 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
