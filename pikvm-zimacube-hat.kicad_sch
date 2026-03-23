@@ -2857,13 +2857,83 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 39.37) (xy 72.39 39.37)
+			(xy 80.01 39.37) (xy 86.36 39.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f24d0574-af49-4f53-9cb1-00b0d6eec53e")
+		(uuid "08cbfa28-d34e-4b35-a308-06eba899de3c")
+	)
+	(wire
+		(pts
+			(xy 83.82 87.63) (xy 88.9 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "677c2666-4f56-4ef2-a89d-da0005b648de")
+	)
+	(wire
+		(pts
+			(xy 29.21 97.79) (xy 38.1 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb99890d-3c1e-4cf7-b15f-35de9198b013")
+	)
+	(wire
+		(pts
+			(xy 82.55 60.96) (xy 88.9 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c14f6ed8-67db-4c14-be07-19cdde2e98c7")
+	)
+	(wire
+		(pts
+			(xy 58.42 39.37) (xy 72.39 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c865176e-06b2-4c76-a8ef-0ce28a83c313")
+	)
+	(wire
+		(pts
+			(xy 85.09 113.03) (xy 88.9 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3cfa4e8-e033-4bd4-bddb-10e4e93e635d")
+	)
+	(label "GPIO24_PWR_BTN"
+		(at 38.1 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a8c37bb5-e81a-4892-8d94-ecd7a7eb957d")
+	)
+	(label "GPIO24_PWR_BTN"
+		(at 58.42 39.37 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a9256305-199e-465b-a9c5-27f61b8f4624")
 	)
 	(symbol
 		(lib_id "Conn_01x04")
@@ -3004,7 +3074,7 @@
 	)
 	(symbol
 		(lib_id "R")
-		(at 82 62.46 0)
+		(at 78.74 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3012,7 +3082,7 @@
 		(dnp no)
 		(uuid "09273026-b0f6-4c7f-9065-9dc2752c45af")
 		(property "Reference" "R2"
-			(at 81.788 67.818 0)
+			(at 78.528 66.318 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3020,7 +3090,7 @@
 			)
 		)
 		(property "Value" "220R"
-			(at 82.042 65.024 0)
+			(at 78.782 63.524 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3028,7 +3098,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 0 0 0)
+			(at -3.26 -1.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3037,7 +3107,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82 62.46 0)
+			(at 78.74 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3045,7 +3115,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 82 62.46 0)
+			(at 78.74 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3211,7 +3281,7 @@
 	)
 	(symbol
 		(lib_id "R")
-		(at 82 87.46 0)
+		(at 80.01 87.63 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3219,7 +3289,7 @@
 		(dnp no)
 		(uuid "1f7c6733-d4d8-4b6c-b493-6bcb91a2e518")
 		(property "Reference" "R3"
-			(at 81.788 92.71 0)
+			(at 79.798 92.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3227,7 +3297,7 @@
 			)
 		)
 		(property "Value" "220R"
-			(at 82.042 90.424 0)
+			(at 80.052 90.594 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3235,7 +3305,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 0 0 0)
+			(at -1.99 0.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3244,7 +3314,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82 87.46 0)
+			(at 80.01 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3252,7 +3322,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 82 87.46 0)
+			(at 80.01 87.63 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3802,7 +3872,7 @@
 	)
 	(symbol
 		(lib_id "Conn_02x20_Odd_Even")
-		(at 25 120 0)
+		(at 25.4 119.38 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3810,7 +3880,7 @@
 		(dnp no)
 		(uuid "a54b40df-4a09-4e5c-b789-ad8a77fc5523")
 		(property "Reference" "J1"
-			(at 24.892 64.262 0)
+			(at 25.292 63.642 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3818,7 +3888,7 @@
 			)
 		)
 		(property "Value" "Pi_GPIO_2x20"
-			(at 24.892 66.802 0)
+			(at 25.292 66.182 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3826,7 +3896,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"
-			(at 25 72 0)
+			(at 25.4 71.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3835,7 +3905,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 25 120 0)
+			(at 25.4 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3843,7 +3913,7 @@
 			)
 		)
 		(property "Description" "2x20 female header, bottom side, Pi GPIO"
-			(at 0 0 0)
+			(at 0.4 -0.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4209,7 +4279,7 @@
 	)
 	(symbol
 		(lib_id "PC817")
-		(at 100 90 0)
+		(at 93.98 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4217,7 +4287,7 @@
 		(dnp no)
 		(uuid "b2402a70-f35f-4896-a7f5-722c68dd3773")
 		(property "Reference" "U3"
-			(at 100 80 0)
+			(at 93.98 80.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4225,7 +4295,7 @@
 			)
 		)
 		(property "Value" "PC817"
-			(at 100 82 0)
+			(at 93.98 82.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4233,7 +4303,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-4_W7.62mm"
-			(at 0 0 0)
+			(at -6.02 0.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4242,7 +4312,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 100 90 0)
+			(at 93.98 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4250,7 +4320,7 @@
 			)
 		)
 		(property "Description" "ATX power LED sense optocoupler"
-			(at 0 0 0)
+			(at -6.02 0.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4480,7 +4550,7 @@
 	)
 	(symbol
 		(lib_id "PC817")
-		(at 100 115 0)
+		(at 93.98 115.57 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4488,7 +4558,7 @@
 		(dnp no)
 		(uuid "b9b477fd-410c-46b7-85e6-692cfcbb5aec")
 		(property "Reference" "U4"
-			(at 100 105 0)
+			(at 93.98 105.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4496,7 +4566,7 @@
 			)
 		)
 		(property "Value" "PC817"
-			(at 100 107 0)
+			(at 93.98 107.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4504,7 +4574,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-4_W7.62mm"
-			(at 0 0 0)
+			(at -6.02 0.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4513,7 +4583,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 100 115 0)
+			(at 93.98 115.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4521,7 +4591,7 @@
 			)
 		)
 		(property "Description" "ATX HDD LED sense optocoupler"
-			(at 0 0 0)
+			(at -6.02 0.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4617,7 +4687,7 @@
 	)
 	(symbol
 		(lib_id "PC817")
-		(at 100 65 0)
+		(at 93.98 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4625,7 +4695,7 @@
 		(dnp no)
 		(uuid "c44b2e28-d662-48af-8a45-3e3b0a3b914d")
 		(property "Reference" "U2"
-			(at 100 55 0)
+			(at 93.98 53.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4633,7 +4703,7 @@
 			)
 		)
 		(property "Value" "PC817"
-			(at 100 57 0)
+			(at 93.98 55.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4641,7 +4711,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-4_W7.62mm"
-			(at 0 0 0)
+			(at -6.02 -1.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4650,7 +4720,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 100 65 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4658,7 +4728,7 @@
 			)
 		)
 		(property "Description" "Reset button optocoupler"
-			(at 0 0 0)
+			(at -6.02 -1.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4754,7 +4824,7 @@
 	)
 	(symbol
 		(lib_id "R")
-		(at 82 112.46 0)
+		(at 81.28 113.03 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4762,7 +4832,7 @@
 		(dnp no)
 		(uuid "dd0c262e-e9f6-42e1-a41c-7fbf766e498e")
 		(property "Reference" "R4"
-			(at 82.042 117.094 0)
+			(at 81.322 117.664 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4770,7 +4840,7 @@
 			)
 		)
 		(property "Value" "220R"
-			(at 82.042 114.808 0)
+			(at 81.322 115.378 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4778,7 +4848,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 0 0 0)
+			(at -0.72 0.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4787,7 +4857,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 82 112.46 0)
+			(at 81.28 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4795,7 +4865,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 82 112.46 0)
+			(at 81.28 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4819,7 +4889,7 @@
 	)
 	(symbol
 		(lib_id "PC817")
-		(at 100 40 0)
+		(at 91.44 41.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4827,7 +4897,7 @@
 		(dnp no)
 		(uuid "e827b2d4-d43c-4916-97cf-5e7490daf91d")
 		(property "Reference" "U1"
-			(at 100 30 0)
+			(at 91.44 31.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4835,7 +4905,7 @@
 			)
 		)
 		(property "Value" "PC817"
-			(at 100 32 0)
+			(at 91.44 33.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4843,7 +4913,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:DIP-4_W7.62mm"
-			(at 0 0 0)
+			(at -8.56 1.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4852,7 +4922,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 100 40 0)
+			(at 91.44 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4860,7 +4930,7 @@
 			)
 		)
 		(property "Description" "Power button optocoupler"
-			(at 0 0 0)
+			(at -8.56 1.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
