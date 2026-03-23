@@ -2,6 +2,33 @@
 
 A Raspberry Pi 4 HAT for [PiKVM](https://pikvm.org) that provides full ATX power control, LED monitoring, USB OTG passthrough, and fan control for the ZimaCube. Designed by [Wayward Signal Systems](https://waywardsignalsystems.com).
 
+## SAFETY WARNING: Dual 5V Power Conflict
+
+**DO NOT connect a standard USB-C cable (with 5V/VCC intact) between the Pi and the ZimaCube while the HAT is providing power via J3.**
+
+This HAT supplies 5V to the Pi through the GPIO header (pins 2/4). If you also connect a standard USB-C data cable to the Pi's USB-C port for OTG/KVM functionality, that cable will carry a second 5V source from the ZimaCube's USB port. Two competing 5V supplies will back-feed into each other and **can damage the Pi, the ZimaCube motherboard, or both**.
+
+### v1 Solution: MOGOOD USB OTG Splitter
+
+For v1 of this HAT, use a **MOGOOD USB OTG splitter cable** (or equivalent) that separates power and data lines. The splitter provides:
+
+- A **data-only** USB connection to the ZimaCube (5V/VCC line disconnected)
+- A separate power input (unused — the HAT provides power via J3 instead)
+
+```
+  ZimaCube USB port                    Pi 4 USB-C port
+       |                                     ^
+       +--- MOGOOD splitter ---+             |
+            (data only,        |             |
+             VCC cut)          +-- data ---->+
+                               |
+            power leg ----X    (not connected, HAT powers Pi via J3)
+```
+
+**Alternatively**, if you're making your own cable, cut or tape over the 5V (VBUS) pin on the USB-C cable going to the Pi's USB-C port. Only D+, D-, and GND should be connected.
+
+**This will be addressed in a future board revision** with on-board USB data isolation, eliminating the need for a splitter cable.
+
 ## Board Specifications
 
 | Parameter | Value |
@@ -109,6 +136,8 @@ ATX LED sensing with pull-up to 3.3V:
 ```
 
 ## Schematic — USB Power/Data Split
+
+> **WARNING:** The J4 OTG data header (or any USB cable to the Pi's own USB-C port) must NOT carry 5V. See [Safety Warning](#safety-warning-dual-5v-power-conflict) above. In v1, use a MOGOOD OTG splitter to ensure only data lines connect to the ZimaCube.
 
 ```
   J3 USB-C Receptacle
@@ -563,6 +592,7 @@ JLCPCB offers SMT assembly for the SMD components. To use this:
 
 | Symptom | Check |
 |---------|-------|
+| **Pi or ZimaCube damage / magic smoke** | **STOP. Disconnect everything.** You likely have two 5V sources fighting. See [Safety Warning](#safety-warning-dual-5v-power-conflict). The USB data cable to the Pi MUST have VCC disconnected. Use a MOGOOD OTG splitter. |
 | Green LED (D1) doesn't light | Verify USB-C power, check F1 fuse, verify D5 orientation |
 | Can't press power button via PiKVM | Check U1 orientation, verify R1 solder joints, test GPIO24 |
 | Power LED sense not working | Check U3 orientation, verify R7 pull-up, test GPIO21 reads LOW when ATX LED is on |
