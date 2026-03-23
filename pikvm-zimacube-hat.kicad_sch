@@ -359,7 +359,7 @@
 					(name "G"
 						(effects
 							(font
-								(size 1.27 1.27)
+								(size 0.6 0.6)
 							)
 						)
 					)
@@ -377,7 +377,7 @@
 					(name "D"
 						(effects
 							(font
-								(size 1.27 1.27)
+								(size 0.6 0.6)
 							)
 						)
 					)
@@ -395,7 +395,7 @@
 					(name "S"
 						(effects
 							(font
-								(size 1.27 1.27)
+								(size 0.6 0.6)
 							)
 						)
 					)
