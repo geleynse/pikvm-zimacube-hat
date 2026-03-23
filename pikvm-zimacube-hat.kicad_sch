@@ -208,6 +208,7 @@
 		(symbol "2N7002"
 			(pin_names
 				(offset 1.016)
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
