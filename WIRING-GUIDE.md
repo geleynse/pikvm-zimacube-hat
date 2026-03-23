@@ -175,19 +175,22 @@ D6 anode ──→ J5 pin 2 (drain side)
 D1 cathode ──→ GND
 ```
 
-**Blue LED (ATX power state):**
+**Blue LED (ATX power state) — wired to optocoupler collector for correct polarity:**
 ```
-Net label "GPIO21" ──→ R9 (1kΩ) ──→ D2 anode (blue LED)
-D2 cathode ──→ GND
++3V3 ──→ R10 (1kΩ) ──→ D2 anode (blue LED)
+D2 cathode ──→ U3 pin 4 (collector)
 ```
+When ZimaCube is ON → U3 conducts → current flows through D2 → LED ON ✅
+When ZimaCube is OFF → U3 off → no current → LED OFF ✅
+(GPIO21 still reads the state via R5 pull-up on the same collector node)
 
-*Note: D2 mirrors the power LED state — GPIO21 goes LOW when ATX power LED is on (optocoupler pulls down). So this LED is ON when ZimaCube is OFF. If you want the opposite behavior, connect R9 to the U3 collector directly (before the pull-up) and add an inverting transistor, or just accept the inverted logic.*
-
-**Yellow LED (HDD activity):**
+**Yellow LED (HDD activity) — same approach:**
 ```
-Net label "GPIO22" ──→ R10 (1kΩ) ──→ D3 anode (yellow LED)
-D3 cathode ──→ GND
++3V3 ──→ R11 (1kΩ) ──→ D3 anode (yellow LED)
+D3 cathode ──→ U4 pin 4 (collector)
 ```
+When HDD active → U4 conducts → LED ON ✅
+(GPIO22 still reads via R6 pull-up on the same collector node)
 
 ---
 
@@ -290,7 +293,7 @@ J7 pin 3 ──→ GND
 | Q1 source | GND | — |
 | J5 pin 1 | +5V + D6 cathode | — |
 | +5V | R8 → D1 → GND | Power LED |
-| GPIO21 | R9 → D2 → GND | ATX power mirror |
-| GPIO22 | R10 → D3 → GND | HDD mirror |
+| +3V3 | R10 → D2 anode, D2 cathode → U3.4 | ATX power mirror |
+| +3V3 | R11 → D3 anode, D3 cathode → U4.4 | HDD mirror |
 | J6 | +3V3, GPIO2, GPIO3, GND | I2C |
 | J7 | GPIO14, GPIO15, GND | UART |
