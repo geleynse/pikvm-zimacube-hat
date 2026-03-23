@@ -27,7 +27,7 @@ For v1 of this HAT, use a **MOGOOD USB OTG splitter cable** (or equivalent) that
 
 **Alternatively**, if you're making your own cable, cut or tape over the 5V (VBUS) pin on the USB-C cable going to the Pi's USB-C port. Only D+, D-, and GND should be connected.
 
-**This will be addressed in a future board revision** with on-board USB data isolation, eliminating the need for a splitter cable.
+**This will be addressed in a future board revision.** Planned v2 improvement: an ideal diode IC (e.g., TI LM66100, SOT-23-5) on the 5V rail to automatically block back-feed between the HAT's power supply and any USB-C cable connected to the Pi's own port. This would eliminate the need for the MOGOOD splitter entirely — a standard USB-C cable could safely connect the Pi to the ZimaCube for OTG data while the HAT independently provides power.
 
 ## Board Specifications
 
@@ -55,7 +55,7 @@ For v1 of this HAT, use a **MOGOOD USB OTG splitter cable** (or equivalent) that
                |    |                  |                          |
                |    |                 GND                         |
                |    |                                             |
-  USB OTG Data |    | Pi D+/D- --[U5 TVS]--> J4 OTG Data Out     |
+  USB OTG Data |    | J3 D+/D- --[U5 TVS]--> J4 OTG Data Out     |
                |    |                                             |
   ATX Front    |    |        PC817 Optocouplers                   |
   Panel ------>| J2 |  GPIO24 --[R1]--> U1 --> PWR_BTN +/-       |
@@ -137,8 +137,15 @@ ATX LED sensing with pull-up to 3.3V:
 
 ## Schematic — USB Power/Data Split
 
-> **WARNING:** The J4 OTG data header (or any USB cable to the Pi's own USB-C port) must NOT carry 5V. See [Safety Warning](#safety-warning-dual-5v-power-conflict) above. In v1, use a MOGOOD OTG splitter to ensure only data lines connect to the ZimaCube.
+> **IMPORTANT:** J3 is the USB-C connector on the HAT, not the Pi's own USB-C port. The Pi 4 does not expose USB data lines on GPIO — there are no USB data signals available through the J1 GPIO header. J3's data lines (D+/D-) pass through U5 (ESD/TVS protection) and break out to J4 as a convenience header. In v1, **J4 is unused** — the Pi's own USB-C port connects to the ZimaCube via a MOGOOD OTG splitter for KVM/OTG functionality. See [Safety Warning](#safety-warning-dual-5v-power-conflict).
 
+**USB data path (active in v1):**
+```
+  Pi 4 USB-C port --[MOGOOD splitter, VCC cut]--> ZimaCube USB port
+  (direct cable, does not go through this HAT)
+```
+
+**J3/J4 data path (on-board, reserved for future use):**
 ```
   J3 USB-C Receptacle
   +--------+
@@ -149,7 +156,7 @@ ATX LED sensing with pull-up to 3.3V:
   | GND  4 |   | |                         |
   +--------+   | |                        GND
                 | |
-                | |    U5 USBLC6-2SC6      J4 USB OTG Header
+                | |    U5 USBLC6-2SC6      J4 USB Data Header
                 | |   +-----+-----+       +------+
                 | +-->| 1       3  |----->-| D-  2|
                 +---->| 6       4  |----->-| D+  3|
@@ -239,17 +246,19 @@ Standard ATX front panel header pinout. Connect to ZimaCube motherboard front pa
             +----------+----------+
 ```
 
-### J3 — USB-C Power Input
+### J3 — USB-C Receptacle (Power Input + Data Breakout)
 
-5V/3A power input. VBUS is fused (F1, 3A PPTC) and diode-protected (D5, SS14 Schottky) before reaching the Pi 5V rail.
+Primary purpose: 5V/3A power input. VBUS is fused (F1, 3A PPTC) and diode-protected (D5, SS14 Schottky) before reaching the Pi 5V rail via GPIO pins 2/4. J3's D+/D- data lines pass through U5 (USBLC6-2SC6 TVS/ESD protection) and break out to J4. **Note:** The Pi 4 has no USB data on its GPIO header — J3/J4 data lines are independent of the Pi's own USB-C port.
 
-### J4 — USB OTG Data Out (1x4 Header)
+### J4 — USB Data Breakout (1x4 Header)
+
+Breaks out the D+/D- data lines from J3 through U5 ESD protection. **In v1, this header is unused** — the Pi's own USB-C port handles OTG/KVM data via a MOGOOD splitter cable. J4 is provided for future board revisions or alternative wiring.
 
 ```
   +-------+
   | 1  5V |
-  | 2  D- |
-  | 3  D+ |
+  | 2  D- |  (from J3 via U5 TVS)
+  | 3  D+ |  (from J3 via U5 TVS)
   | 4 GND |
   +-------+
 ```
@@ -337,7 +346,7 @@ Standard ATX front panel header pinout. Connect to ZimaCube motherboard front pa
 | J1 | 2x20 Female | 2.54mm vertical | Pi GPIO socket (bottom mount) | PPTC202LFBN-RC | 649-PPTC202LFBN-RC | C2977587 |
 | J2 | 2x5 Male | 2.54mm vertical | ATX front panel header | 67997-210HLF | 649-67997-210HLF | C2685037 |
 | J3 | USB-C Receptacle | SMD | Power input | USB4085-GF-A | 640-USB4085-GF-A | C2688568 |
-| J4 | 1x4 Male | 2.54mm vertical | USB OTG data out | 68000-104HLF | 649-68000-104HLF | C2718274 |
+| J4 | 1x4 Male | 2.54mm vertical | USB data breakout (from J3) | 68000-104HLF | 649-68000-104HLF | C2718274 |
 | J5 | JST-XH 2-pin | 2.5mm vertical | Fan header | B2B-XH-A(LF)(SN) | 649-B2B-XH-ALF-SN | C158012 |
 | J6 | 1x4 Male | 2.54mm vertical | I2C breakout | 68000-104HLF | 649-68000-104HLF | C2718274 |
 | J7 | 1x3 Male | 2.54mm vertical | UART breakout | 68000-103HLF | 649-68000-103HLF | C2718273 |
