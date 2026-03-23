@@ -6,7 +6,6 @@
     (thickness 1.6)
     (legacy_teardrops no)
   )
-  (uuid "5fc57fee-c85b-44cf-b987-94819ed652ca")
   (paper "A4")
   (title_block
     (title "ZimaCube PiKVM ATX Hat v1")
