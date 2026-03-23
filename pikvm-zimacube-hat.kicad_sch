@@ -2568,7 +2568,7 @@
 		(symbol "USBLC6-2SC6"
 			(pin_names
 				(offset 1.016)
-				hide
+				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
