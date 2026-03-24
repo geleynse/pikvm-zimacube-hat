@@ -1,0 +1,141 @@
+** Drc report for pikvm-zimacube-hat.kicad_pcb **
+** Created on 2026-03-24T16:03:02-0700 **
+** Report includes: Errors, Warnings **
+
+** Found 37 DRC violations **
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
+    Local override; error
+    @(58.0000 mm, 56.5400 mm): Zone 'GND_Pour' [GND] on B.Cu, priority 0
+    @(62.1750 mm, 98.9000 mm): PTH pad B1 [GND] of J3
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)
+    Local override; error
+    @(58.0000 mm, 56.5400 mm): Zone 'GND_Pour' [GND] on B.Cu, priority 0
+    @(62.1750 mm, 92.9500 mm): PTH pad B12 [GND] of J3
+[starved_thermal]: Thermal relief connection to zone incomplete (layer B.Cu; 1 spokes connected to isolated island)
+    Local override; error
+    @(58.0000 mm, 56.5400 mm): Zone 'GND_Pour' [GND] on B.Cu, priority 0
+    @(75.5300 mm, 62.2700 mm): PTH pad 9 [GND] of J1
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(63.5250 mm, 92.9500 mm): PTH pad A1 [GND] of J3
+    @(63.5250 mm, 93.8000 mm): PTH pad A4 [Net-(F1-Pad1)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(63.5250 mm, 93.8000 mm): PTH pad A4 [Net-(F1-Pad1)] of J3
+    @(63.5250 mm, 94.6500 mm): PTH pad A5 [Net-(J3-CC1)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(63.5250 mm, 94.6500 mm): PTH pad A5 [Net-(J3-CC1)] of J3
+    @(63.5250 mm, 95.5000 mm): PTH pad A6 [unconnected-(J3-D+-PadA6)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(63.5250 mm, 95.5000 mm): PTH pad A6 [unconnected-(J3-D+-PadA6)] of J3
+    @(63.5250 mm, 96.3500 mm): PTH pad A7 [unconnected-(J3-D--PadA7)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(63.5250 mm, 96.3500 mm): PTH pad A7 [unconnected-(J3-D--PadA7)] of J3
+    @(63.5250 mm, 97.2000 mm): PTH pad A8 [<no net>] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(63.5250 mm, 97.2000 mm): PTH pad A8 [<no net>] of J3
+    @(63.5250 mm, 98.0500 mm): PTH pad A9 [Net-(F1-Pad1)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(63.5250 mm, 98.0500 mm): PTH pad A9 [Net-(F1-Pad1)] of J3
+    @(63.5250 mm, 98.9000 mm): PTH pad A12 [GND] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(62.1750 mm, 98.9000 mm): PTH pad B1 [GND] of J3
+    @(62.1750 mm, 98.0500 mm): PTH pad B4 [Net-(F1-Pad1)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(62.1750 mm, 98.0500 mm): PTH pad B4 [Net-(F1-Pad1)] of J3
+    @(62.1750 mm, 97.2000 mm): PTH pad B5 [Net-(J3-CC2)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(62.1750 mm, 97.2000 mm): PTH pad B5 [Net-(J3-CC2)] of J3
+    @(62.1750 mm, 96.3500 mm): PTH pad B6 [unconnected-(J3-D+-PadB6)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(62.1750 mm, 96.3500 mm): PTH pad B6 [unconnected-(J3-D+-PadB6)] of J3
+    @(62.1750 mm, 95.5000 mm): PTH pad B7 [unconnected-(J3-D--PadB7)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(62.1750 mm, 95.5000 mm): PTH pad B7 [unconnected-(J3-D--PadB7)] of J3
+    @(62.1750 mm, 94.6500 mm): PTH pad B8 [<no net>] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(62.1750 mm, 94.6500 mm): PTH pad B8 [<no net>] of J3
+    @(62.1750 mm, 93.8000 mm): PTH pad B9 [Net-(F1-Pad1)] of J3
+[clearance]: Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)
+    Rule: netclass 'Default'; error
+    @(62.1750 mm, 93.8000 mm): PTH pad B9 [Net-(F1-Pad1)] of J3
+    @(62.1750 mm, 92.9500 mm): PTH pad B12 [GND] of J3
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(92.3700 mm, 62.2700 mm): Reference field of J1
+[nonmirrored_text_on_back_layer]: Non-Mirrored text on back layer
+    Local override; warning
+    @(90.3700 mm, 62.2700 mm): Value field of J1 (Pi_GPIO_2x20)
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(112.9600 mm, 63.3800 mm): Reference field of J2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(92.3700 mm, 62.2700 mm): Reference field of J1
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.7mm_M2.5' does not match copy in library 'MountingHole'.
+    Local override; warning
+    @(118.5000 mm, 61.0000 mm): Footprint H2
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD'.
+    Local override; warning
+    @(109.5000 mm, 104.5000 mm): Footprint Q1
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(73.5000 mm, 90.0000 mm): Footprint F1
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.7mm_M2.5' does not match copy in library 'MountingHole'.
+    Local override; warning
+    @(118.5000 mm, 110.0000 mm): Footprint H4
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(66.5000 mm, 95.5000 mm): Footprint R12
+[lib_footprint_mismatch]: Footprint 'JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical' does not match copy in library 'Connector_JST'.
+    Local override; warning
+    @(117.5000 mm, 100.0000 mm): Footprint J5
+[lib_footprint_mismatch]: Footprint 'PinHeader_2x05_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
+    Local override; warning
+    @(112.9600 mm, 71.3800 mm): Footprint J2
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(66.5000 mm, 99.5000 mm): Footprint R11
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(73.5500 mm, 103.5000 mm): Footprint C2
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x03_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
+    Local override; warning
+    @(82.9200 mm, 107.5000 mm): Footprint J7
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.7mm_M2.5' does not match copy in library 'MountingHole'.
+    Local override; warning
+    @(60.5000 mm, 61.0000 mm): Footprint H1
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x04_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.
+    Local override; warning
+    @(93.8800 mm, 107.5000 mm): Footprint J6
+[lib_footprint_mismatch]: Footprint 'MountingHole_2.7mm_M2.5' does not match copy in library 'MountingHole'.
+    Local override; warning
+    @(60.6750 mm, 107.7750 mm): Footprint H3
+[lib_footprint_mismatch]: Footprint 'PinSocket_2x20_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'.
+    Local override; warning
+    @(65.3700 mm, 62.2700 mm): Footprint J1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(57.5000 mm, 56.0400 mm): Rectangle on Edge.Cuts
+    @(57.5250 mm, 91.3300 mm): Segment of J3 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(57.5000 mm, 56.0400 mm): Rectangle on Edge.Cuts
+    @(57.5250 mm, 100.5200 mm): Segment of J3 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

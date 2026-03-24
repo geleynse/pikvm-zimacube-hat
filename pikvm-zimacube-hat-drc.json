@@ -1,0 +1,722 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-03-24T16:02:53-0700",
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "pikvm-zimacube-hat.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone 'GND_Pour' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 56.54
+                    },
+                    "uuid": "66534be7-ab6c-4310-a438-105314382904"
+                },
+                {
+                    "description": "PTH pad B1 [GND] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 98.9
+                    },
+                    "uuid": "15792adb-e99a-4b24-a4a1-ef696123fa2a"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone 'GND_Pour' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 56.54
+                    },
+                    "uuid": "66534be7-ab6c-4310-a438-105314382904"
+                },
+                {
+                    "description": "PTH pad B12 [GND] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 92.95
+                    },
+                    "uuid": "68049494-5a9d-4a1f-98f7-7c65251dd818"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; 1 spokes connected to isolated island)",
+            "items": [
+                {
+                    "description": "Zone 'GND_Pour' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 56.54
+                    },
+                    "uuid": "66534be7-ab6c-4310-a438-105314382904"
+                },
+                {
+                    "description": "PTH pad 9 [GND] of J1",
+                    "pos": {
+                        "x": 75.53,
+                        "y": 62.27
+                    },
+                    "uuid": "6c9e3c61-0962-4514-a8ab-9aca44305994"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad A1 [GND] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 92.95
+                    },
+                    "uuid": "718752ed-1ba2-4911-9b51-dfd6fb0516df"
+                },
+                {
+                    "description": "PTH pad A4 [Net-(F1-Pad1)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 93.8
+                    },
+                    "uuid": "63d1c5e1-e0e5-4ccd-8098-0ba9f141fda7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad A4 [Net-(F1-Pad1)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 93.8
+                    },
+                    "uuid": "63d1c5e1-e0e5-4ccd-8098-0ba9f141fda7"
+                },
+                {
+                    "description": "PTH pad A5 [Net-(J3-CC1)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 94.65
+                    },
+                    "uuid": "c592ef3f-e657-4ce9-8602-db8d9880f810"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad A5 [Net-(J3-CC1)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 94.65
+                    },
+                    "uuid": "c592ef3f-e657-4ce9-8602-db8d9880f810"
+                },
+                {
+                    "description": "PTH pad A6 [unconnected-(J3-D+-PadA6)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 95.5
+                    },
+                    "uuid": "df8c8f8a-eb68-4b99-929d-dd88053aebbe"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad A6 [unconnected-(J3-D+-PadA6)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 95.5
+                    },
+                    "uuid": "df8c8f8a-eb68-4b99-929d-dd88053aebbe"
+                },
+                {
+                    "description": "PTH pad A7 [unconnected-(J3-D--PadA7)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 96.35
+                    },
+                    "uuid": "e3260ed3-84de-4c4b-b20c-16639c38c22f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad A7 [unconnected-(J3-D--PadA7)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 96.35
+                    },
+                    "uuid": "e3260ed3-84de-4c4b-b20c-16639c38c22f"
+                },
+                {
+                    "description": "PTH pad A8 [<no net>] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 97.2
+                    },
+                    "uuid": "dde6dba2-2581-45b0-b71a-629932e8ad72"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad A8 [<no net>] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 97.2
+                    },
+                    "uuid": "dde6dba2-2581-45b0-b71a-629932e8ad72"
+                },
+                {
+                    "description": "PTH pad A9 [Net-(F1-Pad1)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 98.05
+                    },
+                    "uuid": "5890857e-3135-40e4-a95f-3275b987e02c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad A9 [Net-(F1-Pad1)] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 98.05
+                    },
+                    "uuid": "5890857e-3135-40e4-a95f-3275b987e02c"
+                },
+                {
+                    "description": "PTH pad A12 [GND] of J3",
+                    "pos": {
+                        "x": 63.525,
+                        "y": 98.9
+                    },
+                    "uuid": "7ebdc39c-5144-458c-9e18-6e3aaf4facd8"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad B1 [GND] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 98.9
+                    },
+                    "uuid": "15792adb-e99a-4b24-a4a1-ef696123fa2a"
+                },
+                {
+                    "description": "PTH pad B4 [Net-(F1-Pad1)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 98.05
+                    },
+                    "uuid": "1dc24011-4475-4dd4-b9b9-1a9811b933c4"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad B4 [Net-(F1-Pad1)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 98.05
+                    },
+                    "uuid": "1dc24011-4475-4dd4-b9b9-1a9811b933c4"
+                },
+                {
+                    "description": "PTH pad B5 [Net-(J3-CC2)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 97.2
+                    },
+                    "uuid": "6142d537-0ab4-4006-ab82-4b456874dbe6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad B5 [Net-(J3-CC2)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 97.2
+                    },
+                    "uuid": "6142d537-0ab4-4006-ab82-4b456874dbe6"
+                },
+                {
+                    "description": "PTH pad B6 [unconnected-(J3-D+-PadB6)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 96.35
+                    },
+                    "uuid": "ee4ddf0d-8454-44a0-bd20-849f416d607b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad B6 [unconnected-(J3-D+-PadB6)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 96.35
+                    },
+                    "uuid": "ee4ddf0d-8454-44a0-bd20-849f416d607b"
+                },
+                {
+                    "description": "PTH pad B7 [unconnected-(J3-D--PadB7)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 95.5
+                    },
+                    "uuid": "e946eaec-c4c3-40c5-b5ba-8a351962dd03"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad B7 [unconnected-(J3-D--PadB7)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 95.5
+                    },
+                    "uuid": "e946eaec-c4c3-40c5-b5ba-8a351962dd03"
+                },
+                {
+                    "description": "PTH pad B8 [<no net>] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 94.65
+                    },
+                    "uuid": "29dccb79-320d-4453-9792-59a7ac050e5b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad B8 [<no net>] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 94.65
+                    },
+                    "uuid": "29dccb79-320d-4453-9792-59a7ac050e5b"
+                },
+                {
+                    "description": "PTH pad B9 [Net-(F1-Pad1)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 93.8
+                    },
+                    "uuid": "3888411f-b345-41df-97be-b900f610e4b9"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.2000 mm; actual 0.1500 mm)",
+            "items": [
+                {
+                    "description": "PTH pad B9 [Net-(F1-Pad1)] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 93.8
+                    },
+                    "uuid": "3888411f-b345-41df-97be-b900f610e4b9"
+                },
+                {
+                    "description": "PTH pad B12 [GND] of J3",
+                    "pos": {
+                        "x": 62.175,
+                        "y": 92.95
+                    },
+                    "uuid": "68049494-5a9d-4a1f-98f7-7c65251dd818"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 92.37,
+                        "y": 62.27
+                    },
+                    "uuid": "e7a63e2e-0a09-46b8-a56a-7bdd96512476"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Non-Mirrored text on back layer",
+            "items": [
+                {
+                    "description": "Value field of J1 (Pi_GPIO_2x20)",
+                    "pos": {
+                        "x": 90.37,
+                        "y": 62.27
+                    },
+                    "uuid": "7f34e1f6-b8b9-41de-b5de-7a94fefa107c"
+                }
+            ],
+            "severity": "warning",
+            "type": "nonmirrored_text_on_back_layer"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of J2",
+                    "pos": {
+                        "x": 112.96,
+                        "y": 63.38
+                    },
+                    "uuid": "728e8c14-5297-4825-a12d-1f6d6434df84"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of J1",
+                    "pos": {
+                        "x": 92.37,
+                        "y": 62.27
+                    },
+                    "uuid": "e7a63e2e-0a09-46b8-a56a-7bdd96512476"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Footprint 'MountingHole_2.7mm_M2.5' does not match copy in library 'MountingHole'.",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 118.5,
+                        "y": 61.0
+                    },
+                    "uuid": "0d308977-89ae-4cd7-923d-4da60668edb7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD'.",
+            "items": [
+                {
+                    "description": "Footprint Q1",
+                    "pos": {
+                        "x": 109.5,
+                        "y": 104.5
+                    },
+                    "uuid": "15ce8578-576c-44af-804c-3a1a6873e3d6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 73.5,
+                        "y": 90.0
+                    },
+                    "uuid": "3d5293d7-5921-4a58-adcd-bad385441b18"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_2.7mm_M2.5' does not match copy in library 'MountingHole'.",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 118.5,
+                        "y": 110.0
+                    },
+                    "uuid": "53c6a04c-93fe-4544-9d66-5a7b1598bb48"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'.",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 66.5,
+                        "y": 95.5
+                    },
+                    "uuid": "7b417538-dcac-403a-a880-b5098600f40a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical' does not match copy in library 'Connector_JST'.",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 100.0
+                    },
+                    "uuid": "7eb0e00b-7d3b-4d24-a276-4b11cb1778aa"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinHeader_2x05_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 112.96,
+                        "y": 71.38
+                    },
+                    "uuid": "90b6fb37-19fc-4d19-aef3-42f12f60c1d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'.",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 66.5,
+                        "y": 99.5
+                    },
+                    "uuid": "ab1b6361-eee5-4e23-a418-6e4fd883c7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 73.55,
+                        "y": 103.5
+                    },
+                    "uuid": "d42282a7-2ed7-4529-a91d-33780abbc30d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinHeader_1x03_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.",
+            "items": [
+                {
+                    "description": "Footprint J7",
+                    "pos": {
+                        "x": 82.92,
+                        "y": 107.5
+                    },
+                    "uuid": "d9a034d4-dcde-4819-b41a-89040c97f3a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_2.7mm_M2.5' does not match copy in library 'MountingHole'.",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 60.5,
+                        "y": 61.0
+                    },
+                    "uuid": "ded31c98-b4d0-4fb8-8aa4-6885b6d8c1c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinHeader_1x04_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'.",
+            "items": [
+                {
+                    "description": "Footprint J6",
+                    "pos": {
+                        "x": 93.88,
+                        "y": 107.5
+                    },
+                    "uuid": "f22adf08-3b8d-44f4-b817-96d55ad92cc0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'MountingHole_2.7mm_M2.5' does not match copy in library 'MountingHole'.",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 60.675,
+                        "y": 107.775
+                    },
+                    "uuid": "ffeb11bc-a788-421b-8e18-136fea29c783"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'PinSocket_2x20_P2.54mm_Vertical' does not match copy in library 'Connector_PinSocket_2.54mm'.",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 65.37,
+                        "y": 62.27
+                    },
+                    "uuid": "f14db698-c4f9-4909-9ced-950b0ccb5ff8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 56.04
+                    },
+                    "uuid": "ee5d45a8-3028-4f23-96df-797763c4d670"
+                },
+                {
+                    "description": "Segment of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 57.525,
+                        "y": 91.33
+                    },
+                    "uuid": "059eaa6f-fd12-49a7-b07d-aaa812d82c6e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 57.5,
+                        "y": 56.04
+                    },
+                    "uuid": "ee5d45a8-3028-4f23-96df-797763c4d670"
+                },
+                {
+                    "description": "Segment of J3 on F.Silkscreen",
+                    "pos": {
+                        "x": 57.525,
+                        "y": 100.52
+                    },
+                    "uuid": "5fe93791-e41b-4348-bd4c-2ca87c1e7c41"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}
