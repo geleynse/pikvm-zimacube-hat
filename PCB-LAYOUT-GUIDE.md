@@ -43,11 +43,12 @@ These define where everything else goes. Place them at board edges.
 |-----|-----------|-------|-------|
 | **J1** | 2×20 GPIO header | **Bottom-center** of board, centered at (32.5, 28) | Goes on BOTTOM side of PCB — flip to B.Cu. Pin 1 top-left. This is the primary mechanical + electrical connection to Pi. |
 | **J2** | 2×5 ATX header | **Top-left edge**, around (8, 5) | Ribbon cable to ZimaCube motherboard. Orient for cable exit toward board edge. |
-| **J3** | USB-C receptacle | **Left edge**, around (0, 28) | Power input. Receptacle should overhang board edge slightly for cable access. SMD — goes on F.Cu. |
-| **J4** | USB OTG header | **Top-right edge**, around (57, 5) | Currently unused in v1, but place it accessible. |
+| **J3** | USB-C receptacle | **Left edge**, around (0, 28) | Power input only. Receptacle should overhang board edge slightly for cable access. SMD — goes on F.Cu. |
 | **J5** | Fan JST 2-pin | **Right edge**, around (65, 40) | Fan power out. |
 | **J6** | I2C 4-pin header | **Bottom-right**, around (55, 52) | Breakout header. |
 | **J7** | UART 3-pin header | **Bottom-right**, around (45, 52) | Next to I2C. |
+
+**Note:** There is no J4 or U5 in v1. OTG data uses an external MOGOOD splitter cable from the Pi's own USB-C port to the ZimaCube motherboard. The HAT only handles power, ATX control, and breakout headers.
 
 **Tip:** Use `Place → Interactive Router Settings → 45° routing` for clean traces.
 
@@ -60,13 +61,12 @@ Group these close to the USB-C input, left side of board:
 | Ref | Component | Placement Notes |
 |-----|-----------|----------------|
 | **F1** | Polyfuse | Right next to J3 VBUS pin. Inline with power path. |
-| **D5** | Schottky SS14 | After F1. Anode from F1, cathode to +5V rail. |
-| **C1** | 100µF electrolytic | Near D5 output. This is the bulk cap — orient for short traces to +5V and GND. |
+| **C1** | 100µF electrolytic | Near F1 output. This is the bulk cap — orient for short traces to +5V and GND. |
 | **C2** | 100nF ceramic | Right next to C1. HF decoupling — keep traces short. |
 | **R11, R12** | 5.1kΩ CC pull-downs | Near J3 CC pins. These tell the USB-C source to provide 5V. |
 
 **Power trace routing order:**
-1. J3 VBUS → F1 → D5 → +5V rail **(0.8mm wide traces)**
+1. J3 VBUS → F1 → +5V rail **(0.8mm wide traces)**
 2. +5V rail runs across board top (or as a copper pour region)
 3. J3 GND → ground pour (via to B.Cu if needed)
 4. C1, C2 bypass: short traces from +5V to GND, close to source
@@ -98,14 +98,13 @@ This is the densest section. Group U1-U4 in a vertical column with their associa
 
 ---
 
-## Phase 4: Place USB/ESD Section (Near J3/J4)
+## Phase 4: Place Fan Flyback Diode
 
 | Ref | Component | Notes |
 |-----|-----------|-------|
-| **U5** | USBLC6-2SC6 (SOT-23-6) | Between J3 and J4. SMD, tiny. Place on F.Cu near the USB data path. |
-| **D6** | 1N4148 | Near USB section for additional protection. |
+| **D4** | 1N4148 | Flyback protection diode across fan header J5. Place close to J5. Cathode to +5V, anode to Q1 drain. |
 
-Route D+/D- from J3 → U5 → J4. Keep these traces short and matched length if possible (it's USB 2.0, not super critical but good practice).
+**Note:** There is no U5 or J4 in v1 — OTG data is handled externally.
 
 ---
 
@@ -115,6 +114,7 @@ Route D+/D- from J3 → U5 → J4. Keep these traces short and matched length if
 |-----|-----------|-------|
 | **Q1** | 2N7002 MOSFET | Near J5 fan connector. |
 | **R7** | 10kΩ gate pull-down | Next to Q1. |
+| **D4** | 1N4148 flyback | Across J5 (if not placed in Phase 4, place here). |
 | **D1** | LED Green (power good) | Along bottom edge, visible from bracket window. |
 | **D2** | LED Blue (ATX state) | Next to D1. |
 | **D3** | LED Yellow (HDD activity) | Next to D2. |
@@ -176,6 +176,11 @@ Use the **Interactive Router** (`X` key) on F.Cu:
 |-----------|-------|------|
 | Default | 0.3mm | All signals |
 | Power | 0.8mm | +5V, GND (via stitch), VBUS |
+
+## Component Count: 30
+
+All through-hole except: J3 USB-C (SMD). No J4, U5, or D5 in v1.
+OTG data handled by external MOGOOD splitter cable (Pi USB-C → ZimaCube USB header).
 
 ## Quick Reference: KiCad Shortcuts
 
