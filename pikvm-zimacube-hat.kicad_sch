@@ -8076,6 +8076,7 @@
 	(symbol
 		(lib_id "Device:D")
 		(at 231.14 120.65 90)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8083,7 +8084,7 @@
 		(dnp no)
 		(uuid "16779148-852a-43d1-a1a0-e2cb985f4759")
 		(property "Reference" "D4"
-			(at 226.314 119.126 90)
+			(at 226.314 119.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8092,7 +8093,7 @@
 			)
 		)
 		(property "Value" "1N4148"
-			(at 221.742 121.666 90)
+			(at 221.488 121.666 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8382,6 +8383,7 @@
 	(symbol
 		(lib_id "Device:LED")
 		(at 135.89 78.74 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9057,6 +9059,7 @@
 	(symbol
 		(lib_id "Device:LED")
 		(at 135.89 96.52 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -10688,6 +10691,7 @@
 	(symbol
 		(lib_id "Device:LED")
 		(at 135.89 87.63 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11779,6 +11783,7 @@
 	(symbol
 		(lib_id "Device:D_Schottky")
 		(at 215.9 19.05 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11794,7 +11799,7 @@
 			)
 		)
 		(property "Value" "SS14"
-			(at 216.408 16.256 0)
+			(at 215.392 16.256 0)
 			(effects
 				(font
 					(size 1.27 1.27)
