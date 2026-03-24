@@ -1,6 +1,6 @@
 # ZimaCube PiKVM ATX Hat v1
 
-A Raspberry Pi 4 HAT for [PiKVM](https://pikvm.org) that provides full ATX power control, LED monitoring, USB OTG passthrough, and fan control for the ZimaCube. Designed by [Wayward Signal Systems](https://waywardsignalsystems.com).
+A Raspberry Pi 4 HAT for [PiKVM](https://pikvm.org) that provides full ATX power control, LED monitoring, and fan control for the ZimaCube. Designed by [Wayward Signal Systems](https://waywardsignalsystems.com).
 
 ## SAFETY WARNING: Dual 5V Power Conflict
 
@@ -48,14 +48,12 @@ For v1 of this HAT, use a **MOGOOD USB OTG splitter cable** (or equivalent) that
                     |         ZimaCube PiKVM ATX Hat v1            |
                     |                65 x 56 mm                    |
                     |                                             |
-  USB-C Power  +--->| J3 --[F1 3A]--[D5 SS14]--> +5V rail        |
+  USB-C Power  +--->| J3 --[F1 3A]--> +5V rail                   |
   (5V/3A)      |    |                  |                          |
                |    |              [C1 100uF]                     |
                |    |              [C2 100nF]                     |
                |    |                  |                          |
                |    |                 GND                         |
-               |    |                                             |
-  USB OTG Data |    | J3 D+/D- --[U5 TVS]--> J4 OTG Data Out     |
                |    |                                             |
   ATX Front    |    |        PC817 Optocouplers                   |
   Panel ------>| J2 |  GPIO24 --[R1]--> U1 --> PWR_BTN +/-       |
@@ -63,14 +61,14 @@ For v1 of this HAT, use a **MOGOOD USB OTG splitter cable** (or equivalent) that
                |    |  PWR_LED +/- --> [R3]--> U3 --> GPIO21     |
                |    |  HDD_LED +/- --> [R4]--> U4 --> GPIO22     |
                |    |                   |                         |
-               |    |              [R7,R8 4.7k pull-up to 3.3V]  |
+               |    |              [R5,R6 4.7k pull-up to 3.3V]  |
                |    |                                             |
-  Fan Header   |    | GPIO18 --[R5 10k]--[Q1 2N7002]--> J5 Fan   |
-  (JST-XH) <---| J5|                    [D6 1N4148 flyback]      |
+  Fan Header   |    | GPIO18 --[R7 10k]--[Q1 2N7002]--> J5 Fan   |
+  (JST-XH) <---| J5|                    [D4 1N4148 flyback]      |
                |    |                                             |
-  Status LEDs  |    | +5V --[R9 1k]--> D1 Green (power good)     |
-               |    | PWR_LED --[R10 1k]--> D2 Blue (ATX pwr)    |
-               |    | HDD_LED --[R11 1k]--> D3 Yellow (HDD act) |
+  Status LEDs  |    | +5V --[R10 1k]--> D1 Green (power good)    |
+               |    | PWR_LED --[R8 1k]--> D2 Blue (ATX pwr)     |
+               |    | HDD_LED --[R9 1k]--> D3 Yellow (HDD act)   |
                |    |                                             |
   I2C -------->| J6 | 3.3V, SDA(GPIO2), SCL(GPIO3), GND         |
   UART ------->| J7 | TX(GPIO14), RX(GPIO15), GND               |
@@ -113,58 +111,50 @@ ATX LED sensing with pull-up to 3.3V:
   ATX PWR_LED+ (J2 Pin 5)           U3 PC817            To GPIO21 (Pin 40)
   ------+                          +---+---+                    |
         |     R3 220R              | 1   4 |----+----[===]------+
-        +----[===]----+----------->| A   C |    |   R7 4.7k     |
+        +----[===]----+----------->| A   C |    |   R5 4.7k     |
                       |            | K   E |--+ |              +3.3V
   ATX PWR_LED- (J2 Pin 6)         | 2   3 |  | |
   ------+             +---------->+---+---+  | |
         |             |                      GND|
         +-------------+                        |
                                          Also drives D2 (Blue LED)
-                                         via R10 1k
+                                         via R8 1k
 
   ATX HDD_LED+ (J2 Pin 7)          U4 PC817            To GPIO22 (Pin 15)
   ------+                          +---+---+                    |
         |     R4 220R              | 1   4 |----+----[===]------+
-        +----[===]----+----------->| A   C |    |   R8 4.7k     |
+        +----[===]----+----------->| A   C |    |   R6 4.7k     |
                       |            | K   E |--+ |              +3.3V
   ATX HDD_LED- (J2 Pin 8)         | 2   3 |  | |
   ------+             +---------->+---+---+  | |
         |             |                      GND|
         +-------------+                        |
                                          Also drives D3 (Yellow LED)
-                                         via R11 1k
+                                         via R9 1k
 ```
 
 ## Schematic — USB Power/Data Split
 
-> **IMPORTANT:** J3 is the USB-C connector on the HAT, not the Pi's own USB-C port. The Pi 4 does not expose USB data lines on GPIO — there are no USB data signals available through the J1 GPIO header. J3's data lines (D+/D-) pass through U5 (ESD/TVS protection) and break out to J4 as a convenience header. In v1, **J4 is unused** — the Pi's own USB-C port connects to the ZimaCube via a MOGOOD OTG splitter for KVM/OTG functionality. See [Safety Warning](#safety-warning-dual-5v-power-conflict).
+J3 is a USB-C receptacle used **exclusively for 5V power input**. VBUS is fused (F1, 3A PPTC) and feeds the +5V rail directly. The D+/D- data lines on J3 are not used in this design.
 
-**USB data path (active in v1):**
+**OTG/KVM data path** is handled entirely outside this HAT via a MOGOOD USB OTG splitter cable:
+
 ```
   Pi 4 USB-C port --[MOGOOD splitter, VCC cut]--> ZimaCube USB port
   (direct cable, does not go through this HAT)
 ```
 
-**J3/J4 data path (on-board, reserved for future use):**
+**J3 power path:**
+
 ```
   J3 USB-C Receptacle
   +--------+
-  | VBUS 1 |---[F1 3A PPTC]---[D5 SS14]---+----> +5V Rail
-  |        |                               |
-  |  D-  2 |---+                      [C1 100uF]
-  |  D+  3 |---|-+                    [C2 100nF]
-  | GND  4 |   | |                         |
-  +--------+   | |                        GND
-                | |
-                | |    U5 USBLC6-2SC6      J4 USB Data Header
-                | |   +-----+-----+       +------+
-                | +-->| 1       3  |----->-| D-  2|
-                +---->| 6       4  |----->-| D+  3|
-                      | GND  VBUS  |       | 5V  1|----> +5V
-                      |  2     5   |       | GND 4|----> GND
-                      +--+-----+--+       +------+
-                         |     |
-                        GND   +5V
+  | VBUS 1 |---[F1 3A PPTC]---+----> +5V Rail
+  |        |                   |
+  |  D-  2 |  (unused)    [C1 100uF]
+  |  D+  3 |  (unused)    [C2 100nF]
+  | GND  4 |                   |
+  +--------+                  GND
 ```
 
 ## Schematic — Fan Control
@@ -173,12 +163,12 @@ ATX LED sensing with pull-up to 3.3V:
   GPIO18 (Pin 12)          Q1 2N7002 (SOT-23)
   ------+                     D (pin 3)
         |                      |
-        |     R5 10k      +----+----+         J5 Fan Header
+        |     R7 10k      +----+----+         J5 Fan Header
         +----[===]----+-->| G     D |--+-->---| Pin 1 (+)
         |             |   |         |  |      | Pin 2 (-)-----> GND
         |            GND  | S (p2)  |  |      +----------+
         |                 +----+----+  |                  |
-        |                      |    [D6 1N4148]           |
+        |                      |    [D4 1N4148]           |
         |                     GND   (flyback)             |
         |                          |                      |
         |                          +----------------------+
@@ -187,9 +177,9 @@ ATX LED sensing with pull-up to 3.3V:
 ## Schematic — Status LEDs
 
 ```
-  +5V Rail ---[R9  1k]---[D1 Green LED]--- GND    (Power Good)
-  PWR_LED  ---[R10 1k]---[D2 Blue LED ]--- GND    (ATX Power State)
-  HDD_LED  ---[R11 1k]---[D3 Yellow LED]-- GND    (HDD Activity)
+  +5V Rail ---[R10 1k]---[D1 Green LED]--- GND    (Power Good)
+  PWR_LED  ---[R8  1k]---[D2 Blue LED ]--- GND    (ATX Power State)
+  HDD_LED  ---[R9  1k]---[D3 Yellow LED]-- GND    (HDD Activity)
 ```
 
 ## Connector Pinouts
@@ -246,22 +236,9 @@ Standard ATX front panel header pinout. Connect to ZimaCube motherboard front pa
             +----------+----------+
 ```
 
-### J3 — USB-C Receptacle (Power Input + Data Breakout)
+### J3 — USB-C Receptacle (Power Input)
 
-Primary purpose: 5V/3A power input. VBUS is fused (F1, 3A PPTC) and diode-protected (D5, SS14 Schottky) before reaching the Pi 5V rail via GPIO pins 2/4. J3's D+/D- data lines pass through U5 (USBLC6-2SC6 TVS/ESD protection) and break out to J4. **Note:** The Pi 4 has no USB data on its GPIO header — J3/J4 data lines are independent of the Pi's own USB-C port.
-
-### J4 — USB Data Breakout (1x4 Header)
-
-Breaks out the D+/D- data lines from J3 through U5 ESD protection. **In v1, this header is unused** — the Pi's own USB-C port handles OTG/KVM data via a MOGOOD splitter cable. J4 is provided for future board revisions or alternative wiring.
-
-```
-  +-------+
-  | 1  5V |
-  | 2  D- |  (from J3 via U5 TVS)
-  | 3  D+ |  (from J3 via U5 TVS)
-  | 4 GND |
-  +-------+
-```
+5V/3A power input only. VBUS is fused (F1, 3A PPTC) and feeds the +5V rail directly to the Pi via GPIO pins 2/4. The D+/D- data lines on J3 are not connected to anything in this design. OTG/KVM data is handled by an external MOGOOD USB OTG splitter cable connected to the Pi's own USB-C port.
 
 ### J5 — Fan (2-pin JST-XH 2.5mm)
 
@@ -314,7 +291,6 @@ Breaks out the D+/D- data lines from J3 through U5 ESD protection. **In v1, this
 | Ref | Value | Package | Description | MPN | Mouser | LCSC |
 |-----|-------|---------|-------------|-----|--------|------|
 | U1-U4 | PC817C | DIP-4 (7.62mm) | Optocoupler, phototransistor output | PC817X2CSZ9F | 852-PC817X2CSZ9F | C66583 |
-| U5 | USBLC6-2SC6 | SOT-23-6 | USB ESD/TVS protection | USBLC6-2SC6 | 511-USBLC6-2SC6 | C7519 |
 | Q1 | 2N7002 | SOT-23 | N-channel MOSFET, 60V/300mA | 2N7002 | 512-2N7002 | C8545 |
 
 ### Diodes
@@ -324,17 +300,17 @@ Breaks out the D+/D- data lines from J3 through U5 ESD protection. **In v1, this
 | D1 | Green LED | 3mm THT | Power good indicator | LTL-4231N | 859-LTL-4231N | C72043 |
 | D2 | Blue LED | 3mm THT | ATX power state indicator | LTL-4231B (blue) | 859-LTL-4236 | C72041 |
 | D3 | Yellow LED | 3mm THT | HDD activity indicator | LTL-4231Y | 859-LTL-4231NY | C72038 |
-| D5 | SS14 | SMA (DO-214AC) | Schottky rectifier, 40V/1A | SS14 | 833-SS14-E3/61T | C2480 |
-| D6 | 1N4148 | DO-35 | Small signal diode, fan flyback | 1N4148 | 512-1N4148 | C14516 |
+| D4 | 1N4148 | DO-35 | Small signal diode, fan flyback | 1N4148 | 512-1N4148 | C14516 |
 
 ### Passive Components
 
 | Ref | Value | Package | Description | MPN | Mouser | LCSC |
 |-----|-------|---------|-------------|-----|--------|------|
 | R1-R4 | 220R 1/4W | Axial (DIN0207) | Current limiting resistors | MFR-25FBF52-220R | 603-MFR-25FBF52-220R | C17557 |
-| R5 | 10k | 0805 SMD | Gate pull-down for Q1 | RC0805FR-0710KL | 603-RC0805FR-0710KL | C17414 |
-| R7, R8 | 4.7k 1/4W | Axial (DIN0207) | Pull-up resistors (3.3V) | MFR-25FBF52-4K7 | 603-MFR-25FBF52-4K7 | C17673 |
-| R9-R11 | 1k 1/4W | Axial (DIN0207) | LED series resistors | MFR-25FBF52-1K | 603-MFR-25FBF52-1K | C17513 |
+| R5, R6 | 4.7k 1/4W | Axial (DIN0207) | Pull-up resistors (3.3V) | MFR-25FBF52-4K7 | 603-MFR-25FBF52-4K7 | C17673 |
+| R7 | 10k | 0805 SMD | Gate pull-down for Q1 | RC0805FR-0710KL | 603-RC0805FR-0710KL | C17414 |
+| R8-R10 | 1k 1/4W | Axial (DIN0207) | LED series resistors | MFR-25FBF52-1K | 603-MFR-25FBF52-1K | C17513 |
+| R11, R12 | 5.1k 1/4W | Axial (DIN0207) | USB-C CC pull-down resistors | MFR-25FBF52-5K1 | 603-MFR-25FBF52-5K1 | C23186 |
 | C1 | 100uF 16V | Radial D6.3mm | Electrolytic bulk decoupling | UVR1C101MPD1TD | 647-UVR1C101MPD1TD | C43341 |
 | C2 | 100nF 50V X7R | 0805 SMD | Ceramic bypass capacitor | CC0805KRX7R9BB104 | 603-CC0805KRX7R9104 | C49678 |
 | F1 | 3A hold | 1812 SMD | Resettable PTC fuse | MF-MSMF300/33X | 652-MF-MSMF300/33X | C369159 |
@@ -346,7 +322,6 @@ Breaks out the D+/D- data lines from J3 through U5 ESD protection. **In v1, this
 | J1 | 2x20 Female | 2.54mm vertical | Pi GPIO socket (bottom mount) | PPTC202LFBN-RC | 649-PPTC202LFBN-RC | C2977587 |
 | J2 | 2x5 Male | 2.54mm vertical | ATX front panel header | 67997-210HLF | 649-67997-210HLF | C2685037 |
 | J3 | USB-C Receptacle | SMD | Power input | USB4085-GF-A | 640-USB4085-GF-A | C2688568 |
-| J4 | 1x4 Male | 2.54mm vertical | USB data breakout (from J3) | 68000-104HLF | 649-68000-104HLF | C2718274 |
 | J5 | JST-XH 2-pin | 2.5mm vertical | Fan header | B2B-XH-A(LF)(SN) | 649-B2B-XH-ALF-SN | C158012 |
 | J6 | 1x4 Male | 2.54mm vertical | I2C breakout | 68000-104HLF | 649-68000-104HLF | C2718274 |
 | J7 | 1x3 Male | 2.54mm vertical | UART breakout | 68000-103HLF | 649-68000-103HLF | C2718273 |
@@ -365,10 +340,9 @@ For prototyping, these multi-packs cover most of the BOM:
 
 - **PC817 DIP-4 optocouplers** — search "PC817 optocoupler DIP-4" (10-pack ~$5)
 - **2N7002 SOT-23** — search "2N7002 MOSFET SOT-23" (50-pack ~$5)
-- **USBLC6-2SC6 SOT-23-6** — search "USBLC6-2SC6" (~$3 for 5)
 - **3mm LED assortment** — search "3mm LED kit green blue yellow" (~$6)
 - **1/4W resistor kit** — search "1/4W metal film resistor kit" (~$10, covers all THT values)
-- **0805 resistor kit** — search "0805 SMD resistor kit" (~$8, covers R5)
+- **0805 resistor kit** — search "0805 SMD resistor kit" (~$8, covers R7)
 - **USB-C receptacle GCT USB4085** — search "USB4085-GF-A" (~$2 each)
 - **JST-XH 2-pin connector** — search "JST XH 2 pin connector" (~$5 for 20)
 - **2x20 female header 2.54mm** — search "2x20 GPIO header female" (~$3)
@@ -392,21 +366,18 @@ For prototyping, these multi-packs cover most of the BOM:
   +---------------------------------------------------------------+
   |  [H1]                                               [H2]      |
   |                                                                |
-  |  (D1)(D2)(D3)    [R9][R10][R11]                               |
+  |  (D1)(D2)(D3)    [R8][R9][R10]                                |
   |  GRN BLU YEL                                                  |
   |                                                                |
   |  [U1 PC817]  [R1 220R]    [J2 ATX 2x5]                       |
   |  [U2 PC817]  [R2 220R]                                        |
-  |  [U3 PC817]  [R3 220R]  [R7 4.7k]                            |
-  |  [U4 PC817]  [R4 220R]  [R8 4.7k]                            |
+  |  [U3 PC817]  [R3 220R]  [R5 4.7k]                            |
+  |  [U4 PC817]  [R4 220R]  [R6 4.7k]                            |
   |                                                                |
-  |  [J3 USB-C]  [F1]  [D5]  [C1]  [C2]                          |
-  |              (SMD)  (SMD) (THT) (SMD)                          |
+  |  [J3 USB-C]  [F1]  [C1]  [C2]                                |
+  |              (SMD) (THT) (SMD)                                |
   |                                                                |
-  |  [U5 USBLC6] [J4 OTG]                                        |
-  |  (SOT-23-6)                                                    |
-  |                                                                |
-  |  [Q1 2N7002] [R5 10k] [D6 1N4148] [J5 FAN]                   |
+  |  [Q1 2N7002] [R7 10k] [D4 1N4148] [J5 FAN]                   |
   |  (SOT-23)    (0805)                (JST-XH)                   |
   |                                                                |
   |  [J6 I2C]  [J7 UART]                                         |
@@ -421,55 +392,49 @@ For prototyping, these multi-packs cover most of the BOM:
 
 **Solder SMD components first (top side, F.Cu):**
 
-1. **U5 (USBLC6-2SC6, SOT-23-6)** — Apply flux, tack one pad, then solder remaining pins. Pin 1 dot faces away from board edge.
+1. **Q1 (2N7002, SOT-23)** — Pin 1 (gate) is the left pin when the flat side faces you. Tack and solder.
 
-2. **Q1 (2N7002, SOT-23)** — Pin 1 (gate) is the left pin when the flat side faces you. Tack and solder.
+2. **R7 (10k, 0805)** — Gate pull-down for Q1. Orientation doesn't matter.
 
-3. **R5 (10k, 0805)** — Gate pull-down for Q1. Orientation doesn't matter.
+3. **C2 (100nF, 0805)** — Bypass cap near power input. Orientation doesn't matter.
 
-4. **C2 (100nF, 0805)** — Bypass cap near power input. Orientation doesn't matter.
+4. **F1 (PPTC 3A, 1812)** — Resettable fuse. Orientation doesn't matter.
 
-5. **F1 (PPTC 3A, 1812)** — Resettable fuse. Orientation doesn't matter.
-
-6. **D5 (SS14, SMA)** — **Polarity matters!** Cathode band faces toward the +5V rail (away from USB-C connector).
-
-7. **J3 (USB-C receptacle)** — Align carefully, tack shield pins first, then solder signal pins. Inspect under magnification.
+5. **J3 (USB-C receptacle)** — Align carefully, tack shield pins first, then solder signal pins. Inspect under magnification.
 
 **Solder THT components (top side, F.Cu):**
 
-8. **U1-U4 (PC817, DIP-4)** — **Pin 1 dot/notch orientation matters!** Pin 1 (anode) should face toward the GPIO edge of the board. Solder one pin, verify alignment, then complete.
+6. **U1-U4 (PC817, DIP-4)** — **Pin 1 dot/notch orientation matters!** Pin 1 (anode) should face toward the GPIO edge of the board. Solder one pin, verify alignment, then complete.
 
-9. **R1-R4 (220R, axial)** — Current limiters for optocouplers. Orientation doesn't matter.
+7. **R1-R4 (220R, axial)** — Current limiters for optocouplers. Orientation doesn't matter.
 
-10. **R7, R8 (4.7k, axial)** — Pull-up resistors. Orientation doesn't matter.
+8. **R5, R6 (4.7k, axial)** — Pull-up resistors. Orientation doesn't matter.
 
-11. **R9-R11 (1k, axial)** — LED series resistors. Orientation doesn't matter.
+9. **R8-R10 (1k, axial)** — LED series resistors. Orientation doesn't matter.
 
-12. **D1 (Green LED), D2 (Blue LED), D3 (Yellow LED)** — **Polarity matters!** Long leg = anode (+), flat side/short leg = cathode (-). Cathode goes toward GND.
+10. **D1 (Green LED), D2 (Blue LED), D3 (Yellow LED)** — **Polarity matters!** Long leg = anode (+), flat side/short leg = cathode (-). Cathode goes toward GND.
 
-13. **D6 (1N4148, DO-35)** — **Polarity matters!** Black band = cathode. Install across fan header.
+11. **D4 (1N4148, DO-35)** — **Polarity matters!** Black band = cathode. Install across fan header.
 
-14. **C1 (100uF electrolytic, radial)** — **Polarity matters!** Negative stripe faces GND. Positive lead is longer.
+12. **C1 (100uF electrolytic, radial)** — **Polarity matters!** Negative stripe faces GND. Positive lead is longer.
 
-15. **J2 (2x5 pin header)** — ATX front panel. Solder from top.
+13. **J2 (2x5 pin header)** — ATX front panel. Solder from top.
 
-16. **J4 (1x4 pin header)** — USB OTG data out.
+14. **J5 (JST-XH 2-pin)** — Fan connector.
 
-17. **J5 (JST-XH 2-pin)** — Fan connector.
+15. **J6 (1x4 pin header)** — I2C breakout.
 
-18. **J6 (1x4 pin header)** — I2C breakout.
-
-19. **J7 (1x3 pin header)** — UART breakout.
+16. **J7 (1x3 pin header)** — UART breakout.
 
 **Solder GPIO header (bottom side, B.Cu):**
 
-20. **J1 (2x20 female header)** — **This goes on the BOTTOM of the board** so it plugs onto the Pi's GPIO pins. Insert from the bottom, solder from the top. Use the Pi itself as an alignment jig (place header on Pi pins, set board on top, solder).
+17. **J1 (2x20 female header)** — **This goes on the BOTTOM of the board** so it plugs onto the Pi's GPIO pins. Insert from the bottom, solder from the top. Use the Pi itself as an alignment jig (place header on Pi pins, set board on top, solder).
 
 ### Post-Assembly Checks
 
-1. **Visual inspection** — Check all solder joints, especially SMD. Look for bridges on J3 USB-C and U5.
+1. **Visual inspection** — Check all solder joints, especially SMD. Look for bridges on J3 USB-C.
 2. **Continuity test** — Verify no shorts between +5V and GND, +3.3V and GND.
-3. **Polarity check** — Verify D1-D3 LEDs, D5 Schottky, D6 flyback, C1 electrolytic orientation.
+3. **Polarity check** — Verify D1-D3 LEDs, D4 flyback, C1 electrolytic orientation.
 4. **Optocoupler orientation** — Pin 1 dots on U1-U4 all face the same direction.
 
 ## PiKVM Software Configuration
@@ -583,30 +548,28 @@ JLCPCB offers SMT assembly for the SMD components. To use this:
 
 1. Generate a BOM CSV and Pick-and-Place (CPL) file from KiCad
 2. Upload during JLCPCB order process under "SMT Assembly"
-3. SMD parts that can be assembled: U5, Q1, R5, C2, F1, D5
+3. SMD parts that can be assembled: Q1, R7, C2, F1
 4. THT components (optocouplers, LEDs, resistors, connectors) must be hand-soldered
 
 ## Design Notes
 
 - All THT components on F.Cu (top). GPIO header J1 on B.Cu (bottom).
-- SMD components (U5, Q1, R5, F1, D5, C2) on F.Cu top side.
+- SMD components (Q1, R7, F1, C2) on F.Cu top side.
 - Ground pour on B.Cu covers full board minus 0.5mm edge clearance.
 - Power tracks (+5V, VBUS): 0.8mm minimum width. Signal tracks: 0.25mm.
-- USB data lines (D+/D-): route as matched-length pair, 0.25mm, avoid vias.
 - Courtyard clearances checked around J1 socket area.
 - PC817 optocouplers provide galvanic isolation between Pi GPIO and ATX signals.
-- Pull-up resistors R7/R8 on sense channels ensure clean HIGH when ATX LEDs are off (active-low output from optocoupler collector).
+- Pull-up resistors R5/R6 on sense channels ensure clean HIGH when ATX LEDs are off (active-low output from optocoupler collector).
 
 ## Troubleshooting
 
 | Symptom | Check |
 |---------|-------|
 | **Pi or ZimaCube damage / magic smoke** | **STOP. Disconnect everything.** You likely have two 5V sources fighting. See [Safety Warning](#safety-warning-dual-5v-power-conflict). The USB data cable to the Pi MUST have VCC disconnected. Use a MOGOOD OTG splitter. |
-| Green LED (D1) doesn't light | Verify USB-C power, check F1 fuse, verify D5 orientation |
+| Green LED (D1) doesn't light | Verify USB-C power, check F1 fuse continuity |
 | Can't press power button via PiKVM | Check U1 orientation, verify R1 solder joints, test GPIO24 |
-| Power LED sense not working | Check U3 orientation, verify R7 pull-up, test GPIO21 reads LOW when ATX LED is on |
-| Fan doesn't spin | Verify Q1 orientation (pin 1=gate), check R5, test GPIO18 HIGH |
-| USB OTG not working | Inspect J3 solder joints, verify U5 TVS orientation, check D+/D- continuity |
+| Power LED sense not working | Check U3 orientation, verify R5 pull-up, test GPIO21 reads LOW when ATX LED is on |
+| Fan doesn't spin | Verify Q1 orientation (pin 1=gate), check R7, test GPIO18 HIGH |
 
 ## License
 
