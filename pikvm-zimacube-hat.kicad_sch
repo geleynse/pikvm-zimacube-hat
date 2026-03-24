@@ -5867,7 +5867,7 @@
 		(at 231.14 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2c1aacec-e316-4558-8898-f7a9dffd7c91")
+		(uuid "24bcdb74-bee9-4cf7-8543-6ad1ef091b98")
 	)
 	(junction
 		(at 218.44 129.54)
@@ -6305,6 +6305,16 @@
 	)
 	(wire
 		(pts
+			(xy 231.14 124.46) (xy 237.49 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33dbaaaa-ffea-4a02-8e4e-a8e9ce873784")
+	)
+	(wire
+		(pts
 			(xy 223.52 26.67) (xy 223.52 27.94)
 		)
 		(stroke
@@ -6562,16 +6572,6 @@
 			(type default)
 		)
 		(uuid "859308ce-ed3c-43ab-a279-2e1de6ce3f26")
-	)
-	(wire
-		(pts
-			(xy 231.14 124.46) (xy 237.49 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "89e66e9d-0a80-400c-99f9-5c25b9416039")
 	)
 	(wire
 		(pts
@@ -8068,6 +8068,93 @@
 			(project "pikvm-zimacube-hat"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 231.14 120.65 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "16779148-852a-43d1-a1a0-e2cb985f4759")
+		(property "Reference" "D4"
+			(at 226.314 119.126 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "1N4148"
+			(at 221.742 121.666 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
+			(at 231.14 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 231.14 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Diode"
+			(at 231.14 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 231.14 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 231.14 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "24c87b63-f56b-46dd-9cdf-99d493fc59cb")
+		)
+		(pin "2"
+			(uuid "3f87c7fc-49c8-41c0-a44c-d80879b737c4")
+		)
+		(instances
+			(project "pikvm-zimacube-hat"
+				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
+					(reference "D4")
 					(unit 1)
 				)
 			)
@@ -10885,92 +10972,6 @@
 			(project "pikvm-zimacube-hat"
 				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
 					(reference "U4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D")
-		(at 231.14 120.65 270)
-		(mirror x)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "bab1057e-1e88-4ca0-a7b4-c0fe0c88adf8")
-		(property "Reference" "D6"
-			(at 225.552 118.872 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1N4148"
-			(at 225.552 120.904 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal"
-			(at 231.14 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 231.14 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Diode"
-			(at 231.14 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Device" "D"
-			(at 231.14 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Sim.Pins" "1=K 2=A"
-			(at 231.14 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3d699adf-a518-47d6-947d-d8a5691782e2")
-		)
-		(pin "2"
-			(uuid "ca91d5f7-2762-4621-94f5-e50708980114")
-		)
-		(instances
-			(project "pikvm-zimacube-hat"
-				(path "/000b005a-fd0c-4ff6-8812-06c24b51ed47"
-					(reference "D6")
 					(unit 1)
 				)
 			)
