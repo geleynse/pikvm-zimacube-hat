@@ -24,6 +24,8 @@
       (path pcb 0  122500 -112040  57500 -112040  57500 -56040  122500 -56040
             122500 -112040)
     )
+    (plane GND (polygon B.Cu 0  57500 -56000  122500 -56000  122500 -112000  57500 -112000
+            57500 -56000))
     (via "Via[0-1]_800:400_um")
     (rule
       (width 250)
@@ -39,14 +41,11 @@
       (place H3 61000 -108540 front 0 (PN M2.5))
     )
     (component Resistor_SMD:R_0805_2012Metric
-      (place R4 83500 -80000 front 0 (PN 220R))
-      (place R2 83380 -70865 front 0 (PN 220R))
-      (place R12 116087.5 -99500 front 0 (PN 5.1k))
-      (place R1 83380 -66460 front 0 (PN 220R))
-      (place R3 83500 -75365 front 0 (PN 220R))
+      (place R4 72000 -80412.5 front -90 (PN 220R))
+      (place R3 72000 -75825 front -90 (PN 220R))
     )
     (component Capacitor_SMD:CP_Elec_6.3x5.4
-      (place C1 109000 -96800 front -90 (PN 100uF))
+      (place C1 108500 -96800 front -90 (PN 100uF))
     )
     (component "Package_TO_SOT_SMD:SOT-23"
       (place Q1 68437.5 -90500 front 180 (PN 2N7002))
@@ -56,28 +55,31 @@
     )
     (component Resistor_SMD:R_0805_2012Metric::1
       (place R7 71875 -90500 front 90 (PN 10k))
-      (place R5 71780 -75642.5 front 90 (PN 4.7k))
-      (place R6 71780 -79642.5 front 90 (PN 4.7k))
     )
     (component Resistor_SMD:R_0805_2012Metric::2
-      (place R8 113610 -82000 front 180 (PN 1k))
-      (place R11 119587.5 -99500 front 180 (PN 5.1k))
-      (place R10 113610 -70000 front 180 (PN 1k))
-      (place R9 113610 -76000 front 180 (PN 1k))
+      (place R8 113610 -82000 front 0 (PN 1k))
+      (place R2 83880 -70865 front 0 (PN 220R))
+      (place R1 83880 -66460 front 0 (PN 220R))
+      (place R5 84000 -75642.5 front 0 (PN 4.7k))
+      (place R11 116087.5 -99500 front 0 (PN 5.1k))
+      (place R10 113610 -70000 front 0 (PN 1k))
+      (place R6 84087.5 -80000 front 0 (PN 4.7k))
+      (place R9 113610 -76000 front 0 (PN 1k))
     )
     (component "Package_SO:SOP-4_4.4x2.6mm_P1.27mm"
-      (place U2 77160 -71230 front 180 (PN PC817))
-      (place U4 77280 -80365 front 180 (PN PC817))
-      (place U3 77280 -75730 front 180 (PN PC817))
-      (place U1 77160 -66730 front 180 (PN PC817))
+      (place U2 77660 -71230 front 180 (PN PC817))
+      (place U1 77660 -66730 front 180 (PN PC817))
     )
     (component Fuse:Fuse_1812_4532Metric
       (place F1 111362.5 -89000 front 180 (PN PPTC_3A))
     )
     (component LED_SMD:LED_1206_3216Metric
-      (place D1 118100 -82000 front 0 (PN LED_Green))
-      (place D3 118200 -70000 front 0 (PN LED_Yellow))
-      (place D2 118100 -76000 front 0 (PN LED_Blue))
+      (place D1 118100 -82000 front 180 (PN LED_Green))
+      (place D3 118200 -70000 front 180 (PN LED_Yellow))
+      (place D2 118100 -76000 front 180 (PN LED_Blue))
+    )
+    (component Resistor_SMD:R_0805_2012Metric::3
+      (place R12 119587.5 -99500 front 180 (PN 5.1k))
     )
     (component "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
       (place J5 63375 -87500 front -90 (PN Fan_JST_XH))
@@ -85,11 +87,15 @@
     (component Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical
       (place J2 62960 -68460 front 0 (PN ATX_FrontPanel_2x5))
     )
+    (component "Package_SO:SOP-4_4.4x2.6mm_P1.27mm::1"
+      (place U4 77812.5 -80365 front 0 (PN PC817))
+      (place U3 77780 -75730 front 0 (PN PC817))
+    )
     (component Connector_USB:USB_C_Receptacle_GCT_USB4085
       (place J3 116390 -95300 front 90 (PN USB_C_Receptacle))
     )
     (component Capacitor_SMD:C_0805_2012Metric
-      (place C2 114000 -95000 front -90 (PN 100nF))
+      (place C2 113500 -95000 front -90 (PN 100nF))
     )
     (component Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical
       (place J7 61420 -101000 front 90 (PN UART_Breakout))
@@ -98,7 +104,7 @@
       (place J6 61380 -97000 front 90 (PN I2C_Breakout))
     )
     (component "wss-logos:logo_10mm"
-      (place G*** 97500 -107500 front 0 (PN LOGO))
+      (place G*** 101000 -107500 front 0 (PN LOGO))
     )
     (component Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical
       (place J1 65870 -60810 back 90 (PN Pi_GPIO_2x20))
@@ -138,10 +144,10 @@
       (keepout "" (circle B.Cu 3200))
     )
     (image Resistor_SMD:R_0805_2012Metric
-      (outline (polygon signal 0  1675 -945  -1675 -945  -1675 945  1675 945))
-      (outline (path signal 120  -227.064 735  227.064 735))
+      (outline (polygon signal 0  1675 945  1675 -945  -1675 -945  -1675 945))
       (outline (path signal 120  -227.064 -735  227.064 -735))
-      (outline (path signal 100  -1000 625  1000 625  1000 -625  -1000 -625  -1000 625))
+      (outline (path signal 120  -227.064 735  227.064 735))
+      (outline (path signal 100  -1000 625  -1000 -625  1000 -625  1000 625  -1000 625))
       (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 1 -912.5 0)
       (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 2 912.5 0)
     )
@@ -227,9 +233,9 @@
       (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 2 912.5 0)
     )
     (image Resistor_SMD:R_0805_2012Metric::2
-      (outline (polygon signal 0  -1675 945  1675 945  1675 -945  -1675 -945))
-      (outline (path signal 120  -227.064 -735  227.064 -735))
+      (outline (polygon signal 0  1675 -945  -1675 -945  -1675 945  1675 945))
       (outline (path signal 120  -227.064 735  227.064 735))
+      (outline (path signal 120  -227.064 -735  227.064 -735))
       (outline (path signal 100  -1000 625  1000 625  1000 -625  -1000 -625  -1000 625))
       (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 1 -912.5 0)
       (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 2 912.5 0)
@@ -258,17 +264,25 @@
       (pin RoundRect[T]Pad_1125.000000x3400.000000_250.951000_um_0.000000_0 2 2137.5 0)
     )
     (image LED_SMD:LED_1206_3216Metric
-      (outline (polygon signal 0  2275 -1125  -2275 -1125  -2275 1125  2275 1125))
-      (outline (path signal 120  -2285 1135  -2285 -1135))
-      (outline (path signal 120  -2285 -1135  1600 -1135))
+      (outline (polygon signal 0  -2275 1125  2275 1125  2275 -1125  -2275 -1125))
       (outline (path signal 120  1600 1135  -2285 1135))
-      (outline (path signal 100  -1600 400  -1600 -800))
-      (outline (path signal 100  -1600 -800  1600 -800))
-      (outline (path signal 100  -1200 800  -1600 400))
-      (outline (path signal 100  1600 800  -1200 800))
+      (outline (path signal 120  -2285 -1135  1600 -1135))
+      (outline (path signal 120  -2285 1135  -2285 -1135))
       (outline (path signal 100  1600 -800  1600 800))
+      (outline (path signal 100  1600 800  -1200 800))
+      (outline (path signal 100  -1200 800  -1600 400))
+      (outline (path signal 100  -1600 -800  1600 -800))
+      (outline (path signal 100  -1600 400  -1600 -800))
       (pin RoundRect[T]Pad_1250.000000x1750.000000_250.951000_um_0.000000_0 1 -1400 0)
       (pin RoundRect[T]Pad_1250.000000x1750.000000_250.951000_um_0.000000_0 2 1400 0)
+    )
+    (image Resistor_SMD:R_0805_2012Metric::3
+      (outline (polygon signal 0  -1675 945  1675 945  1675 -945  -1675 -945))
+      (outline (path signal 120  -227.064 -735  227.064 -735))
+      (outline (path signal 120  -227.064 735  227.064 735))
+      (outline (path signal 100  -1000 625  1000 625  1000 -625  -1000 -625  -1000 625))
+      (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 1 -912.5 0)
+      (pin RoundRect[T]Pad_1025.000000x1400.000000_250.951000_um_0.000000_0 2 912.5 0)
     )
     (image "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
       (outline (polygon signal 0  5445 2845  5445 -3895  -2945 -3895  -2945 2845))
@@ -314,6 +328,21 @@
       (pin Round[A]Pad_1700.000000_um 7 0 -7620)
       (pin Round[A]Pad_1700.000000_um 8 2540 -7620)
       (pin Round[A]Pad_1700.000000_um 9 0 -10160)
+    )
+    (image "Package_SO:SOP-4_4.4x2.6mm_P1.27mm::1"
+      (outline (polygon signal 0  2445 1185  4245 1185  4245 -1185  2445 -1185  2445 -1545
+            -2445 -1545  -2445 -1185  -4245 -1185  -4245 1185  -2445 1185
+            -2445 1545  2445 1545))
+      (outline (path signal 120  -2310 1410  2310 1410))
+      (outline (path signal 120  -2310 1195  -2310 1410))
+      (outline (path signal 120  -2310 -1410  -2310 -1195))
+      (outline (path signal 120  2310 1410  2310 1195))
+      (outline (path signal 120  2310 -1195  2310 -1410))
+      (outline (path signal 120  2310 -1410  -2310 -1410))
+      (pin RoundRect[T]Pad_1625.000000x600.000000_150.571000_um_0.000000_0 1 -3187.5 635)
+      (pin RoundRect[T]Pad_1625.000000x600.000000_150.571000_um_0.000000_0 2 -3187.5 -635)
+      (pin RoundRect[T]Pad_1625.000000x600.000000_150.571000_um_0.000000_0 3 3187.5 -635)
+      (pin RoundRect[T]Pad_1625.000000x600.000000_150.571000_um_0.000000_0 4 3187.5 635)
     )
     (image Connector_USB:USB_C_Receptacle_GCT_USB4085
       (outline (polygon signal 0  -2295 -9105  -2295 1055  8245 1055  8245 -9105))
@@ -749,23 +778,27 @@
     (net "unconnected-(J1-Pin_39-Pad39)"
       (pins J1-39)
     )
-    (class kicad_default +3.3V +5V /ATX_HLED+ "/ATX_HLED-" /ATX_PLED+ "/ATX_PLED-"
-      /ATX_PWR+ "/ATX_PWR-" /ATX_RST+ "/ATX_RST-" /GPIO14_UART_TX /GPIO15_UART_RX
-      /GPIO18_FAN /GPIO21_PLED_SENSE /GPIO22_HLED_SENSE /GPIO24_PWR_BTN /GPIO25_RST_BTN
-      /GPIO2_I2C_SDA /GPIO3_I2C_SDL GND "Net-(D1-A)" "Net-(D2-A)" "Net-(D3-A)"
-      "Net-(D4-A)" "Net-(F1-Pad1)" "Net-(J3-CC1)" "Net-(J3-CC2)" "Net-(R1-Pad2)"
-      "Net-(R2-Pad2)" "Net-(R3-Pad2)" "Net-(R4-Pad2)" "unconnected-(J1-Pin_1-Pad1)"
-      "unconnected-(J1-Pin_11-Pad11)" "unconnected-(J1-Pin_13-Pad13)" "unconnected-(J1-Pin_16-Pad16)"
-      "unconnected-(J1-Pin_19-Pad19)" "unconnected-(J1-Pin_21-Pad21)" "unconnected-(J1-Pin_23-Pad23)"
-      "unconnected-(J1-Pin_24-Pad24)" "unconnected-(J1-Pin_26-Pad26)" "unconnected-(J1-Pin_27-Pad27)"
-      "unconnected-(J1-Pin_28-Pad28)" "unconnected-(J1-Pin_29-Pad29)" "unconnected-(J1-Pin_30-Pad30)"
-      "unconnected-(J1-Pin_31-Pad31)" "unconnected-(J1-Pin_32-Pad32)" "unconnected-(J1-Pin_33-Pad33)"
-      "unconnected-(J1-Pin_34-Pad34)" "unconnected-(J1-Pin_35-Pad35)" "unconnected-(J1-Pin_36-Pad36)"
-      "unconnected-(J1-Pin_37-Pad37)" "unconnected-(J1-Pin_38-Pad38)" "unconnected-(J1-Pin_39-Pad39)"
-      "unconnected-(J1-Pin_7-Pad7)" "unconnected-(J3-D+-PadA6)" "unconnected-(J3-D+-PadB6)"
-      "unconnected-(J3-D--PadA7)" "unconnected-(J3-D--PadB7)"
+    (class Power +5V GND
       (circuit
-        (use_via "Via[0-1]_800:400_um")
+        (use_via Via[0-1]_800:400_um)
+      )
+      (rule
+        (width 800)
+        (clearance 150)
+      )
+    )
+    (class USB_Power "Net-(F1-Pad1)"
+      (circuit
+        (use_via Via[0-1]_800:400_um)
+      )
+      (rule
+        (width 500)
+        (clearance 150)
+      )
+    )
+    (class kicad_default (class +3 3V /ATX_HLED+ "/ATX_HLED-" /ATX_PLED+ "/ATX_PLED-"
+      (circuit
+        (use_via Via[0-1]_800:400_um)
       )
       (rule
         (width 250)
