@@ -1,0 +1,7 @@
+.history
+pikvm-zimacube-hat-backups/
+*.bak-*
+*.lck
+*.dsn
+*.ses
+drc-report.json
