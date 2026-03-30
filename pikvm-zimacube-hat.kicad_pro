@@ -245,7 +245,7 @@
       "mfg": "",
       "mfr": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "v1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -725,7 +725,7 @@
       {
         "filename": "pikvm-zimacube-hat.kicad_sch",
         "name": "pikvm-zimacube-hat",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "000b005a-fd0c-4ff6-8812-06c24b51ed47"
       }
     ],
     "used_designators": "",
@@ -734,7 +734,7 @@
   "sheets": [
     [
       "000b005a-fd0c-4ff6-8812-06c24b51ed47",
-      "Root"
+      "pikvm-zimacube-hat"
     ]
   ],
   "text_variables": {},

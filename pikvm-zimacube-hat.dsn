@@ -796,7 +796,25 @@
         (clearance 150)
       )
     )
-    (class kicad_default (class +3 3V /ATX_HLED+ "/ATX_HLED-" /ATX_PLED+ "/ATX_PLED-"
+    (class Power +5V GND
+      (circuit
+        (use_via Via[0-1]_800:400_um)
+      )
+      (rule
+        (width 800)
+        (clearance 150)
+      )
+    )
+    (class USB_Power "Net-(F1-Pad1)"
+      (circuit
+        (use_via Via[0-1]_800:400_um)
+      )
+      (rule
+        (width 500)
+        (clearance 150)
+      )
+    )
+    (class kicad_default (class (class +3 3V /ATX_HLED+ "/ATX_HLED-" /ATX_PLED+ "/ATX_PLED-"
       (circuit
         (use_via Via[0-1]_800:400_um)
       )
